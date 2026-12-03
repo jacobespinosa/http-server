@@ -1,5 +1,4 @@
 #include "server.h"
-#include <system_error>
 
 Server::Server(uint16_t port) {
     port_ = port;
@@ -7,8 +6,6 @@ Server::Server(uint16_t port) {
 
 void Server::start() {
     const int BACKLOG = 5;
-
-    const std::string msg = "Connection made!\n";
 
     int status;
     int client_fd;
@@ -52,18 +49,23 @@ void Server::start() {
     while (true) {
         try {
             client_fd = accept_or_throw();
-        } catch (const std::system_error error) {
+        } catch (const std::system_error& error) {
             std::perror(error.what());
             break;
         }
 
-        // TODO: handle partial sends and SIGPIPE
-        ssize_t bytes_sent = send(client_fd, msg.data(), msg.size(), 0);
-        if (bytes_sent == -1) {
-            std::perror("send() failed");
+        HttpRequestHandler requestHandler(client_fd);
+        if (!requestHandler.recieveHttp()) {
             close(client_fd);
             continue;
         }
+
+        HttpResponseHandler responseHandler(client_fd);
+        if (!responseHandler.sendHttp()) {
+            close(client_fd);
+            continue;
+        }
+
         close(client_fd);
     }
 }

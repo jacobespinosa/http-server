@@ -1,6 +1,8 @@
 // server.h
 #pragma once
 
+#include "http_request.h"
+#include "http_response.h"
 #include <netinet/in.h>
 #include <netdb.h>
 #include <sys/socket.h>
@@ -10,6 +12,7 @@
 #include <unistd.h>
 #include <iostream>
 #include <stdexcept>
+#include <system_error>
 
 class Server {
 public:
