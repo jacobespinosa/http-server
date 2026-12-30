@@ -1,12 +1,12 @@
 # Compiler and flags
 CXX = g++
-CXXFLAGS = -std=c++20 -Wall -Wextra -g
+CXXFLAGS = -std=c++20 -Wall -Wextra -g -Iinclude
 
 # Output executable name
 TARGET = server
 
 # Source and object files
-SRCS = $(wildcard *.cpp)
+SRCS = $(wildcard src/*.cpp src/utils/*.cpp)
 OBJS = $(SRCS:.cpp=.o)
 
 # Default rule: builds the executable
