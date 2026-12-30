@@ -10,6 +10,7 @@
 #include <cerrno>
 #include <unordered_map>
 #include <sstream>
+#include <algorithm>
 
 struct HttpRequest {
     std::string method;
@@ -30,4 +31,8 @@ private:
     int client_fd;
     std::string raw_request;
     HttpRequest requestData;
+
+    bool parseRequestLine(std::istringstream& stream);
+    bool parseHeaders(std::istringstream& stream);
+    bool isValidRequest() const;
 };
